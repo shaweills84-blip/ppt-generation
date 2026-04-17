@@ -1,0 +1,166 @@
+# 通用PPT生成器 — 示例配置文件
+# 用法: python ppt_gen.py example.yaml example.pptx
+
+meta:
+  theme: blue       # 主题: blue / dark / green / red
+
+slides:
+
+  # ── 封面 ──────────────────────────────────────────────────
+  - type: cover
+    title: "演示文稿标题"
+    subtitle: "副标题或一句话描述"
+    date: "2026年4月"
+    tag: "横纵分析法"
+    bg_color: primary    # 封面背景色，默认主题主色
+
+  # ── 要点列表 ──────────────────────────────────────────────
+  - type: bullets
+    title: "要点列表示例"
+    color: primary
+    items:
+      - "第一个要点：简洁说明"
+      - "第二个要点：可以写长一点，文字会自动换行"
+      - "第三个要点"
+      - ""                          # 空行，用于分隔
+      - "第四个要点（空行后）"
+      - "第五个要点"
+    highlight: "底部强调语（可选）"  # 可删除此行
+
+  # ── 数据卡片 ──────────────────────────────────────────────
+  - type: data_cards
+    title: "关键数据"
+    cards:
+      - number: "351万"
+        label: "参与人数"
+        sub: "1997年献金运动"
+        color: primary
+      - number: "123亿"
+        label: "文化出口（美元）"
+        sub: "2019年数据"
+        color: accent
+      - number: "94.4%"
+        label: "宪改公投赞成率"
+        sub: "1987年"
+        color: danger
+    note: "数据来源：相关政府统计报告"  # 可选底部注释
+
+  # ── 两栏对比 ──────────────────────────────────────────────
+  - type: two_column
+    title: "两种模式对比"
+    vs: true             # 是否显示中间的 VS
+    left:
+      title: "模式 A"
+      color: primary
+      items:
+        - "特点一"
+        - "特点二"
+        - "特点三"
+        - "适用场景说明"
+    right:
+      title: "模式 B"
+      color: danger
+      items:
+        - "特点一"
+        - "特点二"
+        - "特点三"
+        - "适用场景说明"
+
+  # ── 表格 ──────────────────────────────────────────────────
+  - type: table
+    title: "数据表格示例"
+    color: primary
+    headers: ["项目", "数值", "对比", "备注"]
+    rows:
+      - ["指标 A", "80%", "↑ 12%", "高于均值"]
+      - ["指标 B", "62.8%", "↓ 5%",  "略低"]
+      - ["指标 C", "94.4%", "↑ 30%", "显著提升"]
+      - ["指标 D", "56.4%", "—",     "持平"]
+
+  # ── 时间线（≤5个用水平布局，>5个用垂直布局）─────────────
+  - type: timeline
+    title: "发展历程"
+    stages:
+      - label: "萌芽期"
+        period: "1910s"
+        desc: "初始阶段描述"
+        color: accent
+      - label: "成长期"
+        period: "1945"
+        desc: "关键转折描述"
+        color: primary
+      - label: "转型期"
+        period: "1987"
+        desc: "重大变革描述"
+        color: danger
+      - label: "成熟期"
+        period: "2000s"
+        desc: "稳定发展阶段"
+        color: secondary
+      - label: "新阶段"
+        period: "2020s"
+        desc: "当前面临挑战"
+        color: purple
+
+  # ── 网格卡片（2x2，适合四要素）─────────────────────────
+  - type: grid
+    title: "四大核心要素"
+    cards:
+      - number: "01"
+        title: "第一要素"
+        desc: "详细说明，可以写两三句话。支持换行显示。"
+        color: primary
+      - number: "02"
+        title: "第二要素"
+        desc: "详细说明内容写在这里。"
+        color: accent
+      - number: "03"
+        title: "第三要素"
+        desc: "第三个要素的描述内容。"
+        color: danger
+      - number: "04"
+        title: "第四要素"
+        desc: "第四个要素的描述内容。"
+        color: purple
+
+  # ── 引言/金句 ─────────────────────────────────────────────
+  - type: quote
+    color: primary
+    text: "这里放一句重要的引言或核心观点，字数不宜过多，20到50字效果最佳。"
+    author: "来源人物或报告名称"
+    context: "出处背景说明（可选）— 2026年4月"
+
+  # ── 行式对比（多对象横向比较）────────────────────────────
+  - type: comparison
+    title: "多对象横向对比"
+    rows:
+      - label: "对象 A"
+        diff: "核心差异描述：优势在于某某方面，劣势在于另一方面"
+        tag: "标签一"
+        color: primary
+      - label: "对象 B"
+        diff: "核心差异描述：走的是完全不同的路径，强调另一套逻辑"
+        tag: "标签二"
+        color: accent
+      - label: "对象 C"
+        diff: "核心差异描述：小国生存策略，以另一种方式解决同一问题"
+        tag: "标签三"
+        color: danger
+      - label: "对象 D"
+        diff: "核心差异描述：基于理念而非血统的认同体系"
+        tag: "标签四"
+        color: purple
+      - label: "对象 E"
+        diff: "核心差异描述：同源却走向截然相反的极端"
+        tag: "标签五"
+        color: secondary
+
+  # ── 结语 ──────────────────────────────────────────────────
+  - type: closing
+    title: "核心结论"
+    subtitle: "副标题或一句话总结"
+    bg_color: primary
+    lines:
+      - "补充信息行一"
+      - "补充信息行二"
+      - "2026年4月"
